@@ -1,11 +1,17 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    overscroll-behavior-y: none;
+  }
+
   * {
     @apply border-gray-200;
   }
+
   body {
-    @apply bg-white text-gray-900 antialiased;
+    @apply min-h-dvh bg-white text-gray-900 antialiased;
     font-family: "Instrument Sans", sans-serif;
+    overscroll-behavior-y: none;
   }
 }

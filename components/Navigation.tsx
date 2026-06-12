@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Navigation() {
   const pathname = usePathname();
 
   const navItems = [
-    { href: '/', label: 'about' },
-    { href: '/work', label: 'work' },
-    { href: '/experience', label: 'experience' },
-    { href: '/research', label: 'research' },
-    { href: '/projects', label: 'projects' },
-    { href: '/contact', label: 'contact' },
+    { href: "/", label: "about" },
+    { href: "/work", label: "work" },
+    { href: "/experience", label: "experience" },
+    { href: "/research", label: "research" },
+    { href: "/projects", label: "projects" },
+    { href: "/contact", label: "contact" },
   ];
 
   return (
@@ -24,7 +24,7 @@ export default function Navigation() {
               key={item.href}
               href={item.href}
               className={`hover:text-black no-underline focus:no-underline ${
-                pathname === item.href ? 'text-black font-medium' : ''
+                pathname === item.href ? "text-black font-medium" : ""
               }`}
             >
               {item.label}
@@ -35,4 +35,3 @@ export default function Navigation() {
     </nav>
   );
 }
-

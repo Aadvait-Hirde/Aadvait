@@ -12,7 +12,8 @@ const instrumentSans = Instrument_Sans({
 
 export const metadata: Metadata = {
   title: "Aadvait Hirde",
-  description: "Aadvait's portfolio website! I'm a web developer and AI researcher with experience building scalable products and working with early-stage startups.",
+  description:
+    "Aadvait's portfolio website! I'm a web developer and AI researcher with experience building scalable products and working with early-stage startups.",
 };
 
 export default function RootLayout({
