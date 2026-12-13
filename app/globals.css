@@ -1,8 +1,22 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-sans:
+    var(--font-instrument-sans), ui-sans-serif, system-ui, -apple-system,
+    sans-serif;
+}
 
 @layer base {
   html {
     overscroll-behavior-y: none;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   * {
@@ -10,8 +24,29 @@
   }
 
   body {
-    @apply min-h-dvh bg-white text-gray-900 antialiased;
-    font-family: "Instrument Sans", sans-serif;
+    @apply min-h-dvh bg-white text-gray-900 font-sans antialiased;
     overscroll-behavior-y: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: #111827;
+    color: #ffffff;
+  }
+
+  input,
+  textarea {
+    caret-color: #111827;
+  }
+
+  :focus-visible {
+    outline: 2px solid #111827;
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 }

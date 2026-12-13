@@ -1,55 +1,31 @@
-"use client";
+import type { Metadata } from "next";
+import ContactForm from "@/components/ContactForm";
 
-import { useState } from "react";
+export const metadata: Metadata = {
+  title: "Contact",
+};
 
 export default function ContactPage() {
-  const [showSuccess, setShowSuccess] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-
-    try {
-      const response = await fetch("https://submit-form.com/SVjeVNLrT", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(Object.fromEntries(formData)),
-      });
-
-      if (response.ok) {
-        setShowSuccess(true);
-        form.reset();
-        setTimeout(() => setShowSuccess(false), 5000);
-      }
-    } catch (error) {
-      console.error("Form submission error:", error);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   return (
     <div className="bg-white">
-      <main className="max-w-3xl mx-auto px-8 pt-6 pb-16">
-        <h2 className="text-2xl font-bold mb-12">Get In Touch</h2>
+      <main
+        id="main-content"
+        className="max-w-3xl mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-20"
+      >
+        <h1 className="text-2xl font-bold tracking-tight text-gray-900 mb-10">
+          Get In Touch
+        </h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
           {/* Left side - Contact Information */}
           <div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-6">
+            <h2 className="text-lg font-semibold text-gray-900 mb-3">
               Contact Information
-            </h3>
+            </h2>
             <p className="text-gray-600 mb-8 leading-relaxed text-sm">
               Feel free to reach out to me for collaboration, opportunities, or
-              just to say hello. I'm always open to discussing new projects and
-              ideas.
+              just to say hello. I&apos;m always open to discussing new projects
+              and ideas.
             </p>
 
             <div className="space-y-6">
@@ -71,21 +47,20 @@ export default function ContactPage() {
                     />
                   </svg>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-semibold text-gray-500 mb-1">
                     Email
                   </p>
-                  <div className="text-gray-900 text-sm">
+                  <div className="flex flex-col gap-0.5 text-sm">
                     <a
                       href="mailto:aadvait.cr@gmail.com"
-                      className="hover:text-gray-600 transition-colors"
+                      className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900 transition-colors break-all"
                     >
                       aadvait.cr@gmail.com
                     </a>
-                    <span className="mx-2">|</span>
                     <a
                       href="mailto:ahirde@iu.edu"
-                      className="hover:text-gray-600 transition-colors"
+                      className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900 transition-colors break-all"
                     >
                       ahirde@iu.edu
                     </a>
@@ -117,7 +92,7 @@ export default function ContactPage() {
                   </p>
                   <a
                     href="tel:+18129478569"
-                    className="text-gray-900 text-sm hover:text-gray-600 transition-colors"
+                    className="text-gray-900 text-sm tabular-nums underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900 transition-colors"
                   >
                     +1 (812) 947-8569
                   </a>
@@ -150,7 +125,7 @@ export default function ContactPage() {
                     href="https://calendly.com/aadvait-hirde"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 hover:text-blue-800 transition-colors underline text-sm"
+                    className="text-gray-900 text-sm underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900 transition-colors"
                   >
                     Book a time on my Calendly
                   </a>
@@ -160,134 +135,9 @@ export default function ContactPage() {
           </div>
 
           {/* Right side - Contact Form */}
-          <div className="bg-white border border-gray-200 p-6 rounded-lg">
-            <h3 className="text-xl font-semibold text-gray-900 mb-6">
-              Send Me a Message
-            </h3>
-
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Name field */}
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-xs font-semibold text-gray-700 mb-2"
-                >
-                  Your Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  placeholder="John Doe"
-                  required
-                  className="w-full px-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-gray-400 focus:border-transparent transition-all"
-                />
-              </div>
-
-              {/* Email field */}
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-xs font-semibold text-gray-700 mb-2"
-                >
-                  Your Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  placeholder="john@example.com"
-                  required
-                  className="w-full px-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-gray-400 focus:border-transparent transition-all"
-                />
-              </div>
-
-              {/* Subject field */}
-              <div>
-                <label
-                  htmlFor="subject"
-                  className="block text-xs font-semibold text-gray-700 mb-2"
-                >
-                  Subject
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  placeholder="How can I help you?"
-                  className="w-full px-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-gray-400 focus:border-transparent transition-all"
-                />
-              </div>
-
-              {/* Message field */}
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-xs font-semibold text-gray-700 mb-2"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  placeholder="Your message here..."
-                  required
-                  rows={5}
-                  className="w-full px-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-gray-400 focus:border-transparent transition-all resize-none"
-                />
-              </div>
-
-              {/* Submit button */}
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full bg-gray-900 text-white py-3 rounded-lg font-semibold text-sm hover:bg-gray-800 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isSubmitting ? "Sending..." : "Send Message"}
-              </button>
-            </form>
-          </div>
+          <ContactForm />
         </div>
       </main>
-
-      {/* Success Popup */}
-      {showSuccess && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 animate-in fade-in duration-200">
-          <div className="bg-white rounded-lg shadow-2xl p-8 max-w-md w-full animate-in slide-in-from-bottom-4 duration-300">
-            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg
-                aria-hidden="true"
-                className="w-8 h-8 text-green-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-            </div>
-
-            <h3 className="text-2xl font-bold text-gray-900 text-center mb-2">
-              Message Sent!
-            </h3>
-            <p className="text-gray-600 text-center mb-6 text-sm">
-              Thanks for reaching out! I'll get back to you as soon as I can.
-            </p>
-
-            <button
-              type="button"
-              onClick={() => setShowSuccess(false)}
-              className="w-full bg-gray-900 text-white py-3 rounded-lg font-semibold hover:bg-gray-800 transition-all duration-300"
-            >
-              Close
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

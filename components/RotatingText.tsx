@@ -6,6 +6,7 @@ import {
   type Target,
   type TargetAndTransition,
   type Transition,
+  useReducedMotion,
   type VariantLabels,
 } from "motion/react";
 import type React from "react";
@@ -86,6 +87,7 @@ const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
       ...rest
     } = props;
 
+    const prefersReducedMotion = useReducedMotion();
     const [currentTextIndex, setCurrentTextIndex] = useState<number>(0);
 
     const elements = useMemo(() => {
@@ -195,10 +197,18 @@ const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
     );
 
     useEffect(() => {
-      if (!auto) return;
+      if (!auto || prefersReducedMotion) return;
       const intervalId = setInterval(next, rotationInterval);
       return () => clearInterval(intervalId);
-    }, [next, rotationInterval, auto]);
+    }, [next, rotationInterval, auto, prefersReducedMotion]);
+
+    if (prefersReducedMotion) {
+      return (
+        <span className={cn("text-rotate", mainClassName)}>
+          {texts.join(" · ")}
+        </span>
+      );
+    }
 
     return (
       <motion.span
@@ -224,7 +234,7 @@ const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
                 .reduce((sum, word) => sum + word.characters.length, 0);
               return (
                 <span
-                  key={wordObj.characters.join("")}
+                  key={`${wordIndex}-${wordObj.characters.join("")}`}
                   className={cn("text-rotate-word", splitLevelClassName)}
                 >
                   {wordObj.characters.map((char, charIndex) => (

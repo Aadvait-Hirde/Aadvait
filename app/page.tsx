@@ -1,40 +1,50 @@
 import RotatingText from "@/components/RotatingText";
-import { currentRoles } from "@/lib/data";
+import { currentRoles, recognitions } from "@/lib/data";
 
 export default function Home() {
   return (
     <div className="bg-white">
-      <main className="max-w-3xl mx-auto px-8 pt-6 pb-16">
-        <div className="mb-10">
-          <h1 className="text-3xl font-bold mb-2">Aadvait Hirde</h1>
-          <p className="text-xl text-gray-600 mb-8">
+      <main
+        id="main-content"
+        className="max-w-3xl mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-20"
+      >
+        <section className="mb-12">
+          <h1 className="text-3xl font-bold tracking-tight text-gray-900 mb-1.5">
+            Aadvait Hirde
+          </h1>
+          <div className="text-lg sm:text-xl text-gray-600 mb-7 min-h-7 flex items-center">
             <RotatingText
               texts={["Software Engineer", "Founder", "Researcher"]}
               rotationInterval={3000}
               splitBy="words"
             />
-          </p>
+          </div>
 
           <p className="text-gray-700 leading-relaxed mb-5">
-          I'm from Dubai, currently studying at Indiana University, Bloomington. I've been building software for the past couple of years. Working on some pretty cool research in the cybersecurity space and a patent application on my algorithm.
+            I&apos;m from Dubai, currently studying at Indiana University,
+            Bloomington. I&apos;ve been building software for the past couple of
+            years. Working on some pretty cool research in the cybersecurity
+            space and a patent application on my algorithm.
           </p>
 
-          <p className="text-gray-700 leading-relaxed mb-8">
-          Was bored so apparently I'm writing my own book now. It's like gotten to 400+ pages now somehow. Will publish in July 2026 if I stop obessing over the 0.01in margins, May 2040 if I don't. 
+          <p className="text-gray-700 leading-relaxed mb-7">
+            Was bored so apparently I&apos;m writing my own book now. It&apos;s
+            like gotten to 400+ pages now somehow. Will publish in July 2026 if
+            I stop obsessing over the 0.01in margins, May 2040 if I don&apos;t.
           </p>
 
-          <p className="text-gray-600 mb-8">
+          <p className="text-gray-600 leading-relaxed mb-8">
             You can reach me at{" "}
             <a
               href="mailto:aadvait.cr@gmail.com"
-              className="text-black hover:underline"
+              className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900 transition-colors"
             >
               aadvait.cr@gmail.com
             </a>{" "}
             or{" "}
             <a
               href="mailto:ahirde@iu.edu"
-              className="text-black hover:underline"
+              className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900 transition-colors"
             >
               ahirde@iu.edu
             </a>{" "}
@@ -43,7 +53,7 @@ export default function Home() {
               href="https://linkedin.com/in/aadvait-hirde"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-black hover:underline"
+              className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900 transition-colors"
             >
               LinkedIn
             </a>
@@ -52,7 +62,7 @@ export default function Home() {
               href="https://github.com/Aadvait-Hirde"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-black hover:underline"
+              className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900 transition-colors"
             >
               GitHub
             </a>
@@ -61,24 +71,24 @@ export default function Home() {
               href="https://twitter.com/aadvaitn"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-black hover:underline"
+              className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900 transition-colors"
             >
               X
             </a>
             .
           </p>
 
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-3">
             <a
               href="/documents/Aadvait-Hirde-Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 border border-gray-300 rounded hover:bg-gray-50 transition-colors flex items-center gap-2"
+              className="px-4 py-2 text-sm font-medium text-gray-900 border border-gray-300 rounded-md hover:border-gray-900 hover:bg-gray-50 transition-colors inline-flex items-center gap-2 whitespace-nowrap"
             >
               <span>Download Resume</span>
               <svg
                 aria-hidden="true"
-                className="w-4 h-4"
+                className="w-4 h-4 text-gray-600"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -95,12 +105,12 @@ export default function Home() {
               href="https://calendly.com/aadvait-hirde"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 border border-gray-300 rounded hover:bg-gray-50 transition-colors flex items-center gap-2"
+              className="px-4 py-2 text-sm font-medium text-gray-900 border border-gray-300 rounded-md hover:border-gray-900 hover:bg-gray-50 transition-colors inline-flex items-center gap-2 whitespace-nowrap"
             >
               <span>Book a call</span>
               <svg
                 aria-hidden="true"
-                className="w-4 h-4"
+                className="w-4 h-4 text-gray-600"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -114,25 +124,48 @@ export default function Home() {
               </svg>
             </a>
           </div>
-        </div>
+        </section>
 
         {/* Current Roles */}
-        <div>
-          <h2 className="text-2xl font-bold mb-6">Current Roles</h2>
-          <div className="space-y-6">
+        <section className="border-t border-gray-100 pt-10">
+          <h2 className="text-xl font-bold tracking-tight text-gray-900 mb-6">
+            Current Roles
+          </h2>
+          <div className="space-y-7">
             {currentRoles.map((role) => (
               <div key={role.company}>
-                <div className="flex items-start justify-between mb-2">
-                  <div>
-                    <h3 className="font-semibold text-lg">{role.company}</h3>
-                    <p className="text-gray-600">{role.position}</p>
-                  </div>
+                <div className="mb-1.5">
+                  <h3 className="font-semibold text-base text-gray-900">
+                    {role.company}
+                  </h3>
+                  <p className="text-sm text-gray-600">{role.position}</p>
                 </div>
-                <p className="text-gray-700 text-sm">{role.description}</p>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  {role.description}
+                </p>
               </div>
             ))}
           </div>
-        </div>
+        </section>
+
+        {/* Recognition */}
+        <section className="border-t border-gray-100 pt-10 mt-12">
+          <h2 className="text-xl font-bold tracking-tight text-gray-900 mb-6">
+            Recognition
+          </h2>
+          <div className="space-y-5">
+            {recognitions.map((item) => (
+              <div key={item.title}>
+                <h3 className="font-semibold text-sm text-gray-900 mb-1">
+                  {item.title}
+                </h3>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
       </main>
     </div>
   );
