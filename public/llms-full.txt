@@ -1,0 +1,103 @@
+# Aadvait Hirde — Full Machine-Readable Profile
+
+Canonical URL: https://aadvait.com
+Short Index: https://aadvait.com/llms.txt
+JSON Profile: https://aadvait.com/agent-card.json
+
+## Summary
+
+Aadvait Hirde is a software engineer, Co-Founder of CloudShield, and AI & cybersecurity researcher originally from Dubai, currently studying at Indiana University Bloomington. He serves as Lead Researcher on an NSF CICI project studying autonomous agent cyber-physical risk in critical infrastructure and as a Research Assistant at the Data Science & AI Lab (DSAIL) in the Kelley School of Business. He received Indiana University's Provost's Award for Undergraduate Research and Creative Activity (1 in 38,000+), holds an IU Innovation and Commercialization Office technology disclosure, and has previously interned at Oracle Cloud Infrastructure (OCI) and IBM Watson & Cloud Pak.
+
+## Current Roles
+
+### CloudShield — Co-Founder (May 2026 – Present, Bloomington, IN)
+URL: https://cloudshield.vercel.app
+- Co-founded and built an AI-enabled cloud infrastructure security platform executing eight SAST and dependency engines in parallel, deduplicating 2,300+ raw findings via per-language heuristic filters and CVSS/CWE normalization.
+- Integrated the CISA KEV catalog and automated package remediation, cross-referencing live CVE advisories and generating single-command upgrade paths for outdated dependencies.
+- Architected a human-in-the-loop LLM remediation engine (Qwen / Gemma) that auto-generates localized vulnerability diffs alongside confidence-scored triage and actionable remediation guidance.
+- Implemented a just-in-time credential workflow keeping SSH keys, passphrases, and source code strictly in memory only for the duration of each scan, without persisting sensitive data.
+- Developed integration surfaces for cloud platforms through a drop-in React component, hosted iframe, WebSocket live-stream, and REST API for embedded scanning and headless CI/CD workflows.
+
+### NSF CICI Project — Lead Researcher (Sep 2026 – Present, Indiana University Bloomington)
+- Evaluating autonomous agent cyber-physical risk across critical infrastructure including SCADA, ICS, power grids, and municipal water systems.
+- Engineered an empirical evaluation harness with dynamic process simulations and synthetic OT/IT environments to measure multi-step exploit paths, unsafe physical state transitions, and failure transferability across Siemens, ABB, and Schneider supply chains.
+
+### Data Science & AI Lab (DSAIL), Kelley School of Business — Research Assistant (Aug 2025 – Present, Bloomington, IN)
+URL: https://dsail.kelley.iu.edu/
+- Leading security-analysis infrastructure under the $1.5M NSF Safe-OSE grant, building an automated Trivy vulnerability scanning pipeline across 118+ public Jetstream2 VM images with centralized cross-image analysis.
+- Extended coverage using Semgrep, Bandit, and ecosystem APIs to detect non-CVE dependency and configuration risks, validated through pilot testing with Kelley IT.
+
+## Previous Work Experience
+
+### Antryb — Founder & CEO (Feb 2025 – Dec 2025, Bloomington, IN)
+- Built a voice-first context engineering tool that extracted screen context, asked targeted questions, and generated prompts or outputs for any AI without leaving the current app.
+- Developed the core macOS product in Swift with local speech-to-text, screen capture analysis, and system-wide keyboard shortcuts.
+- Shipped marketing site with Next.js 15, TypeScript, Tailwind CSS, and Framer Motion; secured pre-launch backing from executives at KPMG, Pfizer, and NCR.
+
+### Oracle — Software Development Intern, Oracle Cloud Infrastructure (OCI) Team (May 2024 – Aug 2024, Dubai, UAE)
+- Built cloud management portal features with Next.js, TypeScript, Oracle APEX, and OCI tooling, delivering real-time monitoring dashboards for Emirates NBD and Etisalat.
+- Improved microservices reliability with RabbitMQ message queuing supporting 99.9% uptime SLA for Oracle Cloud UAE.
+- Integrated OAuth 2.0 with Oracle IDCS APIs and NextAuth.js v4.22, implementing RBAC for multi-tenant Dubai government applications.
+- Developed Stripe payment gateway integrations with webhooks and fraud detection for Oracle NetSuite clients; automated dev/staging provisioning with Terraform and OCI CLI.
+
+### IBM — Data & AI Intern, Watson & Cloud Pak Team (May 2023 – Aug 2023, Dubai, UAE)
+- Enhanced PyTorch collaborative-filtering recommendation engine for an IBM Watson pilot with MAF (Carrefour) across 80K+ loyalty user transactions (+12% accuracy over baseline).
+- Built Apache Spark, Pandas, and Python ETL pipelines processing 3TB+ retail datasets, cutting preprocessing time by 30%.
+- Fine-tuned transformer NLP models for Arabic-English sentiment and ticket classification achieving 93% production accuracy; deployed via Flask REST APIs on IBM Cloud Foundry with Redis caching.
+
+## Research, Publications & Patents
+
+1. **Assessing the Vulnerabilities in Large Language Model (LLM)-generated Code: A Benchmarking Study** (Aug 2025 – Apr 2026)
+   - Venue: IEEE SAGAI '26 (47th IEEE S&P Workshop)
+   - Summary: Introduces LLMVulnBench evaluating 2,400 agentic code-generation scenarios across four languages, domains, and prompt strategies. Identified 1,115 deduplicated findings across 32 CWE categories; structured prompts reduced vulnerability prevalence by 61%.
+   - Paper: https://www.researchgate.net/publication/404311373_Assessing_the_Vulnerabilities_in_Large_Language_Model_LLM-generated_Code_A_Benchmarking_Study
+   - Dataset: https://huggingface.co/datasets/aadvait-hirde/LLMVulnBench
+
+2. **The Compositional Blind Spot: Causal Analysis and Capability-Based Discovery of Multi-Vulnerability Chains** (Dec 2026, Preprint)
+   - Summary: Paired 1,826 CISA KEV entries with 15,202 PyPI and npm advisories plus an 18-family, 92-variant executable benchmark. Introduced Hybrid-Lift, a neuro-symbolic Z3 capability-lifting pipeline achieving 100% recall on Non-KEV chains and 90.9% pooled recall across 19 open-source codebases (1.34M LOC) with zero isolated-control false positives.
+
+3. **NSF CICI Project** (Sep 2026 – Present)
+   - Lead Researcher evaluating autonomous agent cyber-physical risk across SCADA, ICS, power grids, and municipal water systems.
+
+4. **NSF-SAFE OSE Project** (Aug 2025 – Present)
+   - Automated Trivy, Semgrep, and Bandit vulnerability scanning across 118+ public Jetstream2 VM images under the $1.5M NSF Safe-OSE grant.
+
+5. **Using Transformers and DL with Stance Detection to Forecast Crypto Price Movement** (May 2022 – Dec 2022)
+   - Venue: IEEE
+   - Summary: Combined transformer NLP stance detection (80% accuracy) with deep learning time-series models ($1,144 MAE on Bitcoin price prediction).
+   - IEEE Xplore: https://ieeexplore.ieee.org/document/9953018
+   - PDF: https://aadvait.com/documents/Paper-1.pdf
+
+6. **Invention Disclosure (IU ICO)**: *Confidence-Scored Triage System for Reducing False Positives in Aggregated Software Security Scanning* — Technology disclosure filed with the Indiana University Innovation and Commercialization Office.
+
+7. **Writing**: *How Misconfigured Admin System Prompts Can Invert Every Single LLM Safety Layer* — Publication by Aadvait Hirde.
+
+## Selected Open-Source & Software Projects
+
+- **Verbind** (https://verbnd.com | https://github.com/Aadvait-Hirde/verbind): Open-source spatial client and consent-gated runtime connecting ECMA-430 NLIP agents over HTTPS, WebSocket, and AMQP with SHA-256 field-level transfer consent, Wire Inspector, and Endpoint Studio (Next.js, React Flow).
+- **The Locus Project** (https://github.com/Aadvait-Hirde/Locus): Unity/C#/ARKit/ARCore indoor navigation app (<1m accuracy) mapping 200+ DPS Dubai classrooms via 3D campus modeling and QR tracking for KHDA inspections.
+- **KTP Indiana Website & Member Portal** (https://ktpiu.com/ | https://github.com/Aadvait-Hirde/KTP-Indiana): Production Next.js 15, TypeScript, Tailwind CSS platform with 5-tier Clerk + Supabase RBAC.
+- **ThirdLayer** (https://github.com/Aadvait-Hirde/thirdlayer): Full-stack Next.js semantic Google Drive search indexing 1,000+ files with Transformers.js and Xenova embeddings.
+- **Nodebase** (https://github.com/Aadvait-Hirde/nodebase): Interactive React Flow visual workflow builder with live data previews, keyboard shortcuts, and multi-provider AI trigger nodes.
+
+## Leadership & Mentorship
+
+- **Origin Lab Research — Program Director (2026)**: Directed AI/ML research-training programming covering methodology, experimental design, scoping, peer review, and publishing.
+- **Kappa Theta Pi — Alpha Eta — Founder & President (Jan 2025 – Dec 2025, Bloomington, IN)**: Founded IU's chapter (75+ members, 15-person exec board, $18K budget), built Airtable/n8n/Zapier recruitment processing 200+ applicants/semester, and hosted speakers/partnerships with Accenture, Humana, n8n, Woz (YC W25), and Mark Cuban.
+- **Luddy Consulting Association — Project Manager: Solutions Engineering Team (Feb 2025 – Sep 2025)**: Managed 10-person team shipping a local LLaMA chatbot and Zoho CRM-integrated support platform for TrueLeap.
+
+## Recognition & Awards
+
+- **Provost's Award for Undergraduate Research and Creative Activity**: Indiana University's university-wide undergraduate research recognition (1 in 38,000+).
+- **Scholarships & Academic Honors**: Global Engagement Scholar ($40,000), Hutton Honors Scholar ($12,000), Dean's List (3×), Luddy Direct Admit.
+- **Press & Features**: Featured by the Kelley School of Business / IU News for NSF Safe-OSE vulnerability management work, and in Khaleej Times and Edarabia for DPS Dubai / KHDA student technology work.
+
+## Contact
+
+- Personal Email: aadvait.cr@gmail.com
+- Academic Email: ahirde@iu.edu
+- Phone: +1 (812) 947-8569
+- Calendly: https://calendly.com/aadvait-hirde
+- LinkedIn: https://linkedin.com/in/aadvait-hirde
+- GitHub: https://github.com/Aadvait-Hirde
+- X: https://x.com/aadvait

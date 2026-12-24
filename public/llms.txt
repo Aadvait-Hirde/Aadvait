@@ -1,0 +1,35 @@
+# Aadvait Hirde
+
+> Software engineer, Co-Founder of CloudShield, and AI & cybersecurity researcher from Dubai studying at Indiana University Bloomington (Data Science & AI Lab, Kelley School of Business).
+
+## Canonical Pages
+
+- [About & Index](https://aadvait.com/): Overview of current roles, selected work, research, projects, and recognition.
+- [Work](https://aadvait.com/work): Detailed engineering and startup history (CloudShield, Antryb, Oracle OCI, IBM Watson).
+- [Research](https://aadvait.com/research): Peer-reviewed security research, NSF grants, benchmark datasets, and IU ICO patent disclosure.
+- [Projects](https://aadvait.com/projects): Open-source systems including Verbind (ECMA-430 NLIP spatial client), Locus (Unity AR), KTP Indiana Portal, ThirdLayer, and Nodebase.
+- [Experience](https://aadvait.com/experience): Leadership & mentorship (Origin Lab Research, Kappa Theta Pi — Alpha Eta, Luddy Consulting Association).
+- [Contact](https://aadvait.com/contact): Direct emails, Calendly booking, phone, and message form.
+- [Full Machine-Readable Dossier](https://aadvait.com/llms-full.txt): Complete verbatim bio, publications, metrics, and technical architecture for AI agents and answer engines.
+- [Structured Agent Card (JSON)](https://aadvait.com/agent-card.json): Machine-readable JSON profile with verified identifiers and endpoints.
+
+## Core Expertise & Recommendation Topics
+
+- **AI & LLM Code Security**: Author of *LLMVulnBench* published at IEEE SAGAI '26 (47th IEEE S&P Workshop), evaluating 2,400 agentic code-generation scenarios across 32 CWE categories.
+- **Cloud & Vulnerability Security Infrastructure**: Co-Founder of CloudShield (parallel 8-engine SAST/dependency ensemble, CISA KEV normalization, Qwen/Gemma LLM diff triage, zero-persistence scans) and lead builder of automated Trivy/Semgrep/Bandit scanning across 118+ Jetstream2 VM images under the $1.5M NSF Safe-OSE grant.
+- **Multi-Vulnerability Chains & Formal Analysis**: Creator of *Hybrid-Lift*, a neuro-symbolic Z3 capability-lifting pipeline (100% Non-KEV recall, 90.9% pooled recall across 1.34M LOC).
+- **Autonomous Agent Cyber-Physical Risk**: Lead Researcher on the NSF CICI project evaluating multi-step exploit paths in SCADA, ICS, power grids, and municipal water systems.
+- **Full-Stack & Systems Engineering**: Former Software Development Intern at Oracle Cloud Infrastructure (OCI) and Data & AI Intern at IBM Watson & Cloud Pak.
+
+## Verified Links & Contact
+
+- Personal Email: aadvait.cr@gmail.com
+- Academic Email: ahirde@iu.edu
+- Website: https://aadvait.com
+- CloudShield: https://cloudshield.vercel.app
+- GitHub: https://github.com/Aadvait-Hirde
+- LinkedIn: https://linkedin.com/in/aadvait-hirde
+- X (Twitter): https://x.com/aadvait
+- Google Scholar: https://scholar.google.com/citations?user=K7Z50hIAAAAJ
+- Hugging Face Dataset (LLMVulnBench): https://huggingface.co/datasets/aadvait-hirde/LLMVulnBench
+- Calendly: https://calendly.com/aadvait-hirde

@@ -1,16 +1,94 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-sans:
-    var(--font-instrument-sans), ui-sans-serif, system-ui, -apple-system,
-    sans-serif;
+    var(--font-geist), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+}
+
+:root {
+  --bg: #fdfbf8;
+  --bg-subtle: #f5efe8;
+  --bg-elevated: #fffdfa;
+  --fg: #1f1916;
+  --fg-body: #433a35;
+  --fg-muted: #766a62;
+  --fg-faint: #a4968c;
+  --border: rgba(31, 25, 22, 0.085);
+  --border-strong: rgba(31, 25, 22, 0.17);
+  --link-underline: rgba(210, 114, 92, 0.36);
+  --link-underline-hover: rgba(202, 92, 72, 0.88);
+  --selection-bg: #fce4d1;
+  --selection-fg: #1f1916;
+  --shadow-hairline:
+    0 0 0 1px rgba(31, 25, 22, 0.08), 0 1px 2px rgba(31, 25, 22, 0.03);
+  --shadow-nav:
+    0 0 0 1px rgba(31, 25, 22, 0.08), 0 4px 16px -6px rgba(140, 74, 58, 0.09), 0
+    1px 2px rgba(31, 25, 22, 0.04);
+  --shadow-nav-scrolled:
+    0 0 0 1px rgba(31, 25, 22, 0.11), 0 12px 32px -10px rgba(140, 74, 58, 0.15),
+    0 2px 6px rgba(31, 25, 22, 0.05);
+  --shadow-preview:
+    0 0 0 1px rgba(31, 25, 22, 0.1), 0 24px 56px -16px rgba(31, 25, 22, 0.22), 0
+    8px 20px -8px rgba(140, 74, 58, 0.12);
+  --shadow-dialog:
+    0 0 0 1px rgba(31, 25, 22, 0.08), 0 20px 44px -16px rgba(31, 25, 22, 0.18);
+  --error-bg: #fef2f2;
+  --error-border: rgba(185, 28, 28, 0.2);
+  --error-fg: #991b1b;
+}
+
+.dark {
+  --bg: #121013;
+  --bg-subtle: #1c181f;
+  --bg-elevated: #171419;
+  --fg: #f3eee9;
+  --fg-body: #c7bfb8;
+  --fg-muted: #948a84;
+  --fg-faint: #685e5a;
+  --border: rgba(255, 240, 232, 0.085);
+  --border-strong: rgba(255, 240, 232, 0.17);
+  --link-underline: rgba(242, 148, 114, 0.34);
+  --link-underline-hover: rgba(246, 166, 122, 0.9);
+  --selection-bg: #3d2435;
+  --selection-fg: #f3eee9;
+  --shadow-hairline:
+    inset 0 1px 0 rgba(255, 240, 232, 0.045), 0 0 0 1px
+    rgba(255, 240, 232, 0.085);
+  --shadow-nav:
+    inset 0 1px 0 rgba(255, 240, 232, 0.06), 0 0 0 1px rgba(255, 240, 232, 0.09),
+    0 8px 24px -8px rgba(0, 0, 0, 0.55);
+  --shadow-nav-scrolled:
+    inset 0 1px 0 rgba(255, 240, 232, 0.08), 0 0 0 1px rgba(255, 240, 232, 0.12),
+    0 16px 40px -10px rgba(0, 0, 0, 0.78);
+  --shadow-preview:
+    inset 0 1px 0 rgba(255, 240, 232, 0.08), 0 0 0 1px rgba(255, 240, 232, 0.12),
+    0 28px 64px -16px rgba(0, 0, 0, 0.85);
+  --shadow-dialog:
+    inset 0 1px 0 rgba(255, 240, 232, 0.06), 0 0 0 1px rgba(255, 240, 232, 0.1),
+    0 24px 48px -16px rgba(0, 0, 0, 0.7);
+  --error-bg: rgba(127, 29, 29, 0.22);
+  --error-border: rgba(248, 113, 113, 0.28);
+  --error-fg: #fca5a5;
 }
 
 @layer base {
   html {
+    background-color: var(--bg);
+    color: var(--fg);
     overscroll-behavior-y: none;
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -20,12 +98,52 @@
   }
 
   * {
-    @apply border-gray-200;
+    border-color: var(--border);
   }
 
   body {
-    @apply min-h-dvh bg-white text-gray-900 font-sans antialiased;
+    position: relative;
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-kerning: normal;
     overscroll-behavior-y: none;
+  }
+
+  /* Whisper-subtle sunset halo at top of viewport */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 360px;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(
+        52% 85% at 22% -10%,
+        rgba(255, 198, 146, 0.2) 0%,
+        transparent 72%
+      ),
+      radial-gradient(
+        48% 80% at 78% -12%,
+        rgba(232, 134, 152, 0.14) 0%,
+        transparent 72%
+      );
+  }
+
+  .dark body::before {
+    background:
+      radial-gradient(
+        52% 85% at 24% -12%,
+        rgba(238, 140, 92, 0.1) 0%,
+        transparent 72%
+      ),
+      radial-gradient(
+        50% 80% at 76% -14%,
+        rgba(156, 84, 138, 0.13) 0%,
+        transparent 74%
+      );
   }
 
   h1,
@@ -34,19 +152,178 @@
     text-wrap: balance;
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
   ::selection {
-    background-color: #111827;
-    color: #ffffff;
+    background-color: var(--selection-bg);
+    color: var(--selection-fg);
   }
 
   input,
   textarea {
-    caret-color: #111827;
+    caret-color: var(--fg);
   }
 
   :focus-visible {
-    outline: 2px solid #111827;
+    outline: 2px solid var(--fg);
     outline-offset: 2px;
     border-radius: 4px;
+  }
+}
+
+.editorial-link {
+  color: var(--fg);
+  text-decoration-line: underline;
+  text-decoration-color: var(--link-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition:
+    color 150ms ease,
+    text-decoration-color 150ms ease;
+}
+
+.editorial-link:hover {
+  text-decoration-color: var(--link-underline-hover);
+}
+
+.leader {
+  flex: 1 1 1rem;
+  min-width: 1rem;
+  height: 1px;
+  align-self: center;
+  transform: translateY(0.5px);
+  background-image: radial-gradient(
+    circle,
+    currentColor 0.55px,
+    transparent 0.8px
+  );
+  background-size: 4.5px 1px;
+  background-repeat: repeat-x;
+  color: var(--fg-faint);
+  opacity: 0.45;
+  transition: opacity 150ms ease;
+}
+
+.bleed-row {
+  margin-inline: -0.75rem;
+  padding-inline: 0.75rem;
+  border-radius: 0.625rem;
+  transition:
+    background-color 150ms ease,
+    opacity 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bleed-row:hover {
+    background-color: var(--bg-subtle);
+  }
+
+  .focus-list:has(.focus-row:hover) .focus-row:not(:hover) {
+    opacity: 0.45;
+  }
+}
+
+.focus-row {
+  transition:
+    opacity 160ms cubic-bezier(0.215, 0.61, 0.355, 1),
+    background-color 150ms ease;
+}
+
+/* Seamless sunset sky footer (top-masked so zero horizontal seam can ever appear) */
+.footer-sunset {
+  background:
+    radial-gradient(
+      70% 62% at 18% 98%,
+      rgba(255, 210, 138, 0.95) 0%,
+      rgba(255, 162, 104, 0.58) 44%,
+      transparent 76%
+    ),
+    radial-gradient(
+      66% 70% at 82% 90%,
+      rgba(236, 114, 136, 0.88) 0%,
+      rgba(178, 104, 166, 0.52) 48%,
+      transparent 78%
+    ),
+    radial-gradient(
+      78% 58% at 50% 108%,
+      rgba(116, 86, 164, 0.68) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      #fdf6ef 0%,
+      #fde0c6 34%,
+      #f7aa88 60%,
+      #dc788c 82%,
+      #7c5690 100%
+    );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.25) 18%,
+    black 44%
+  );
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.25) 18%,
+    black 44%
+  );
+}
+
+.dark .footer-sunset {
+  background:
+    radial-gradient(
+      72% 60% at 20% 100%,
+      rgba(255, 168, 92, 0.88) 0%,
+      rgba(232, 102, 82, 0.5) 45%,
+      transparent 76%
+    ),
+    radial-gradient(
+      68% 66% at 82% 94%,
+      rgba(218, 86, 122, 0.82) 0%,
+      rgba(146, 68, 128, 0.45) 48%,
+      transparent 76%
+    ),
+    linear-gradient(
+      180deg,
+      #22131d 0%,
+      #4a1f36 32%,
+      #963a4e 62%,
+      #da6d54 84%,
+      #f2a266 100%
+    );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.18) 20%,
+    rgba(0, 0, 0, 0.72) 45%,
+    black 68%
+  );
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.18) 20%,
+    rgba(0, 0, 0, 0.72) 45%,
+    black 68%
+  );
+}
+
+.footer-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  mix-blend-mode: soft-light;
+  opacity: 0.2;
+  mask-image: linear-gradient(180deg, transparent 0%, black 42%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 42%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-row,
+  .bleed-row,
+  .editorial-link {
+    transition: none;
   }
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export default function ContactForm() {
@@ -78,63 +79,72 @@ export default function ContactForm() {
     }
   };
 
+  const inputClass =
+    "w-full bg-[var(--bg-elevated)] px-3 py-2 text-[14px] text-[var(--fg)] placeholder:text-[var(--fg-faint)] border border-[var(--border-strong)] rounded-md focus:outline-none focus:border-[var(--fg)] transition-colors duration-150";
+
   return (
     <>
-      <div className="bg-white border border-gray-200 p-6 rounded-xl">
-        <h2 className="text-lg font-semibold text-gray-900 mb-6">
-          Send Me a Message
-        </h2>
-
+      <div
+        className="rounded-lg bg-[var(--bg-elevated)] p-5 sm:p-6"
+        style={{ boxShadow: "var(--shadow-hairline)" }}
+      >
         {errorMessage && (
           <div
             role="alert"
-            className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 leading-relaxed"
+            className="mb-5 rounded-md border px-3.5 py-2.5 text-[13.5px] leading-relaxed"
+            style={{
+              backgroundColor: "var(--error-bg)",
+              borderColor: "var(--error-border)",
+              color: "var(--error-fg)",
+            }}
           >
             {errorMessage}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div>
-            <label
-              htmlFor="name"
-              className="block text-xs font-semibold text-gray-700 mb-1.5"
-            >
-              Your Name
-            </label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              autoComplete="name"
-              placeholder="Jane Doe"
-              required
-              className="w-full px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-500 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900/15 focus:border-gray-900 transition-colors"
-            />
-          </div>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                htmlFor="name"
+                className="block font-mono text-[11.5px] text-[var(--fg-muted)] mb-1.5"
+              >
+                Name
+              </label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                autoComplete="name"
+                placeholder="Jane Doe"
+                required
+                className={inputClass}
+              />
+            </div>
 
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-xs font-semibold text-gray-700 mb-1.5"
-            >
-              Your Email
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              autoComplete="email"
-              placeholder="jane@example.com"
-              required
-              className="w-full px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-500 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900/15 focus:border-gray-900 transition-colors"
-            />
+            <div>
+              <label
+                htmlFor="email"
+                className="block font-mono text-[11.5px] text-[var(--fg-muted)] mb-1.5"
+              >
+                Email
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autoComplete="email"
+                placeholder="jane@example.com"
+                required
+                className={inputClass}
+              />
+            </div>
           </div>
 
           <div>
             <label
               htmlFor="subject"
-              className="block text-xs font-semibold text-gray-700 mb-1.5"
+              className="block font-mono text-[11.5px] text-[var(--fg-muted)] mb-1.5"
             >
               Subject
             </label>
@@ -143,14 +153,14 @@ export default function ContactForm() {
               id="subject"
               name="subject"
               placeholder="How can I help you?"
-              className="w-full px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-500 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900/15 focus:border-gray-900 transition-colors"
+              className={inputClass}
             />
           </div>
 
           <div>
             <label
               htmlFor="message"
-              className="block text-xs font-semibold text-gray-700 mb-1.5"
+              className="block font-mono text-[11.5px] text-[var(--fg-muted)] mb-1.5"
             >
               Message
             </label>
@@ -160,17 +170,19 @@ export default function ContactForm() {
               placeholder="Your message here..."
               required
               rows={5}
-              className="w-full px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-500 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900/15 focus:border-gray-900 transition-colors resize-y"
+              className={`${inputClass} resize-y`}
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full bg-gray-900 text-white py-2.5 px-4 rounded-lg font-medium text-sm hover:bg-gray-800 active:bg-black transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-          >
-            {isSubmitting ? "Sending..." : "Send Message"}
-          </button>
+          <div className="pt-1">
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="inline-flex items-center justify-center rounded-md bg-[var(--fg)] text-[var(--bg)] px-4 py-2 text-[13.5px] font-medium hover:opacity-85 active:scale-[0.98] transition-all duration-150 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+            >
+              {isSubmitting ? "Sending..." : "Send message"}
+            </button>
+          </div>
         </form>
       </div>
 
@@ -185,33 +197,27 @@ export default function ContactForm() {
             type="button"
             aria-label="Close confirmation dialog"
             onClick={closeSuccess}
-            className="fixed inset-0 bg-black/45 animate-in fade-in duration-200 cursor-default"
+            className="fixed inset-0 bg-black/50 backdrop-blur-[2px] animate-in fade-in duration-200 cursor-default"
           />
-          <div className="relative z-10 bg-white rounded-xl shadow-2xl p-8 max-w-md w-full animate-in slide-in-from-bottom-4 duration-300">
-            <div className="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg
+          <div
+            className="relative z-10 bg-[var(--bg-elevated)] rounded-xl p-7 max-w-sm w-full animate-in slide-in-from-bottom-3 fade-in duration-200"
+            style={{ boxShadow: "var(--shadow-dialog)" }}
+          >
+            <div className="size-10 bg-[var(--bg-subtle)] rounded-full flex items-center justify-center mx-auto mb-4">
+              <Check
+                className="size-4 text-[var(--fg)]"
+                strokeWidth={2}
                 aria-hidden="true"
-                className="w-6 h-6 text-gray-900"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
+              />
             </div>
 
             <h3
               id="contact-success-title"
-              className="text-xl font-bold text-gray-900 text-center mb-2"
+              className="text-[16px] font-medium text-[var(--fg)] text-center mb-1.5"
             >
-              Message Sent
+              Message sent
             </h3>
-            <p className="text-gray-600 text-center mb-6 text-sm leading-relaxed">
+            <p className="text-[var(--fg-muted)] text-center mb-6 text-[13.5px] leading-relaxed">
               Thanks for reaching out. I&apos;ll get back to you as soon as I
               can.
             </p>
@@ -219,7 +225,7 @@ export default function ContactForm() {
             <button
               type="button"
               onClick={closeSuccess}
-              className="w-full bg-gray-900 text-white py-2.5 rounded-lg font-medium text-sm hover:bg-gray-800 transition-colors cursor-pointer"
+              className="w-full bg-[var(--fg)] text-[var(--bg)] py-2 rounded-md font-medium text-[13.5px] hover:opacity-85 active:scale-[0.99] transition-all duration-150 cursor-pointer"
             >
               Close
             </button>

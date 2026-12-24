@@ -1,0 +1,78 @@
+{
+  "$schema": "https://schema.org/Person",
+  "name": "Aadvait Hirde",
+  "handle": "@aadvait",
+  "headline": "Software Engineer, Co-Founder of CloudShield & AI Cybersecurity Researcher",
+  "location": "Bloomington, IN, USA",
+  "origin": "Dubai, UAE",
+  "affiliation": "Indiana University Bloomington — Data Science & AI Lab (DSAIL), Kelley School of Business",
+  "url": "https://aadvait.com",
+  "llmsTxt": "https://aadvait.com/llms.txt",
+  "llmsFullTxt": "https://aadvait.com/llms-full.txt",
+  "contact": {
+    "personalEmail": "aadvait.cr@gmail.com",
+    "academicEmail": "ahirde@iu.edu",
+    "phone": "+1 (812) 947-8569",
+    "calendly": "https://calendly.com/aadvait-hirde",
+    "contactPage": "https://aadvait.com/contact"
+  },
+  "profiles": {
+    "github": "https://github.com/Aadvait-Hirde",
+    "linkedin": "https://linkedin.com/in/aadvait-hirde",
+    "x": "https://x.com/aadvait",
+    "googleScholar": "https://scholar.google.com/citations?user=K7Z50hIAAAAJ",
+    "researchGate": "https://www.researchgate.net/profile/Aadvait-Hirde",
+    "huggingFace": "https://huggingface.co/aadvait-hirde"
+  },
+  "domains": [
+    "AI & LLM Code Security",
+    "Cloud Infrastructure Security & SAST Ensembles",
+    "Multi-Vulnerability Chain Discovery (Neuro-Symbolic Z3)",
+    "Autonomous Agent Cyber-Physical Risk (SCADA / ICS)",
+    "Full-Stack TypeScript / Next.js & Distributed Systems",
+    "Applied Machine Learning & NLP"
+  ],
+  "currentRoles": [
+    {
+      "organization": "CloudShield",
+      "role": "Co-Founder",
+      "url": "https://cloudshield.vercel.app"
+    },
+    {
+      "organization": "NSF CICI Project",
+      "role": "Lead Researcher"
+    },
+    {
+      "organization": "Data Science & AI Lab (DSAIL), Kelley School of Business",
+      "role": "Research Assistant",
+      "url": "https://dsail.kelley.iu.edu/"
+    }
+  ],
+  "notablePublications": [
+    {
+      "title": "Assessing the Vulnerabilities in Large Language Model (LLM)-generated Code: A Benchmarking Study",
+      "venue": "IEEE SAGAI '26 (47th IEEE S&P Workshop)",
+      "year": 2026,
+      "paperUrl": "https://www.researchgate.net/publication/404311373_Assessing_the_Vulnerabilities_in_Large_Language_Model_LLM-generated_Code_A_Benchmarking_Study",
+      "datasetUrl": "https://huggingface.co/datasets/aadvait-hirde/LLMVulnBench"
+    },
+    {
+      "title": "The Compositional Blind Spot: Causal Analysis and Capability-Based Discovery of Multi-Vulnerability Chains",
+      "venue": "Preprint",
+      "year": 2026
+    },
+    {
+      "title": "Using Transformers and DL with Stance Detection to Forecast Crypto Price Movement",
+      "venue": "IEEE",
+      "year": 2022,
+      "paperUrl": "https://ieeexplore.ieee.org/document/9953018",
+      "pdfUrl": "https://aadvait.com/documents/Paper-1.pdf"
+    }
+  ],
+  "recognition": [
+    "Provost's Award for Undergraduate Research and Creative Activity (Indiana University, 1 in 38,000+)",
+    "Global Engagement Scholar ($40,000)",
+    "Hutton Honors Scholar ($12,000)",
+    "Indiana University Innovation & Commercialization Office Technology Disclosure"
+  ]
+}
